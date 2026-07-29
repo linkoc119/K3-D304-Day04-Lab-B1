@@ -1,0 +1,23 @@
+{
+  "transcript_id": "v3_openrouter_20260729T114545027155",
+  "version": "v3",
+  "artifact_version": "v3+p265a27a0a503+tdb26e5c396f4",
+  "prompt_hash": "265a27a0a5033a4e3b82ca989fbf100619818ab27c05327b3ab48cce69a0aa49",
+  "tools_hash": "db26e5c396f42493bc5c5ae5c3d2f863f1cb1f4f8818dbb8d05a34e030bb794f",
+  "provider": "openrouter",
+  "model": "openai/gpt-4o-mini",
+  "source": "streamlit_app",
+  "created_at": "2026-07-29T11:45:45",
+  "updated_at": "2026-07-29T11:45:58",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-07-29T11:45:57",
+      "user": "tính đạo hàm của 4* x",
+      "status": "provider_error",
+      "error": "APIStatusError: Error code: 402 - {'error': {'message': 'Insufficient credits. This account never purchased credits. Make sure your key is on the correct account or org, and if so, purchase more at https://openrouter.ai/settings/credits', 'code': 402, 'metadata': {'limit_source': 'openrouter_credits', 'remedy_hint': 'Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.'}}}",
+      "assistant_text": "APIStatusError: Error code: 402 - {'error': {'message': 'Insufficient credits. This account never purchased credits. Make sure your key is on the correct account or org, and if so, purchase more at https://openrouter.ai/settings/credits', 'code': 402, 'metadata': {'limit_source': 'openrouter_credits', 'remedy_hint': 'Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.'}}}",
+      "ended_at": "2026-07-29T11:45:58"
+    }
+  ]
+}

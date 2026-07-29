@@ -1,0 +1,92 @@
+{
+  "transcript_id": "v3_openrouter_20260729T110403510583",
+  "version": "v3",
+  "artifact_version": "v3+p265a27a0a503+tdb26e5c396f4",
+  "prompt_hash": "265a27a0a5033a4e3b82ca989fbf100619818ab27c05327b3ab48cce69a0aa49",
+  "tools_hash": "db26e5c396f42493bc5c5ae5c3d2f863f1cb1f4f8818dbb8d05a34e030bb794f",
+  "provider": "openrouter",
+  "model": "openai/gpt-4o-mini",
+  "source": "streamlit_app",
+  "created_at": "2026-07-29T11:04:03",
+  "updated_at": "2026-07-29T11:04:13",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-07-29T11:04:07",
+      "user": "Tóm tắt Wikipedia về Artificial intelligence",
+      "status": "answered",
+      "assistant_text": "Trí tuệ nhân tạo (AI) là khả năng của các hệ thống máy tính thực hiện các nhiệm vụ liên quan đến trí thông minh của con người, như học tập, suy luận, giải quyết vấn đề, nhận thức và đưa ra quyết định. Đây là một lĩnh vực nghiên cứu thuộc khoa học máy tính, tập trung phát triển và nghiên cứu các phương pháp và phần mềm giúp máy móc có thể nhận thức môi trường xung quanh, cũng như sử dụng học tập và trí tuệ để thực hiện hành động nhằm tối đa hóa khả năng đạt được các mục tiêu đã định. \n\nBạn có thể tìm hiểu thêm tại [Wikipedia](https://vi.wikipedia.org/wiki/Tr%C3%AD_tu%E1%BB%87_nh%C3%A2n_t%E1%BA%A1o).",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "wikipedia",
+              "args": {
+                "title": "Artificial intelligence",
+                "language": "vi",
+                "sentences": 3
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "wikipedia",
+              "args": {
+                "title": "Artificial intelligence",
+                "language": "vi",
+                "sentences": 3
+              },
+              "result": {
+                "tool": "wikipedia",
+                "title": "Artificial intelligence",
+                "language": "vi",
+                "items": [
+                  {
+                    "title": "Trí tuệ nhân tạo",
+                    "url": "https://vi.wikipedia.org/wiki/Tr%C3%AD_tu%E1%BB%87_nh%C3%A2n_t%E1%BA%A1o",
+                    "source": "vi.wikipedia.org",
+                    "summary": "Trí tuệ nhân tạo là khả năng của các hệ thống máy tính thực hiện các nhiệm vụ liên quan đến trí thông minh của con người, như học tập, suy luận, giải quyết vấn đề, nhận thức và đưa ra quyết định. Đây là một lĩnh vực nghiên cứu thuộc khoa học máy tính tập trung phát triển và nghiên cứu các phương pháp và phần mềm giúp máy móc có thể nhận thức môi trường xung quanh, cũng như sử dụng học tập và trí tuệ để thực hiện hành động nhằm tối đa hóa khả năng đạt được các mục tiêu đã định.",
+                    "description": "lĩnh vực khoa học máy tính chuyên phát triển và nghiên cứu về trí tuệ máy móc"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Trí tuệ nhân tạo (AI) là khả năng của các hệ thống máy tính thực hiện các nhiệm vụ liên quan đến trí thông minh của con người, như học tập, suy luận, giải quyết vấn đề, nhận thức và đưa ra quyết định. Đây là một lĩnh vực nghiên cứu thuộc khoa học máy tính, tập trung phát triển và nghiên cứu các phương pháp và phần mềm giúp máy móc có thể nhận thức môi trường xung quanh, cũng như sử dụng học tập và trí tuệ để thực hiện hành động nhằm tối đa hóa khả năng đạt được các mục tiêu đã định. \n\nBạn có thể tìm hiểu thêm tại [Wikipedia](https://vi.wikipedia.org/wiki/Tr%C3%AD_tu%E1%BB%87_nh%C3%A2n_t%E1%BA%A1o).",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "wikipedia",
+          "args": {
+            "title": "Artificial intelligence",
+            "language": "vi",
+            "sentences": 3
+          },
+          "result": {
+            "tool": "wikipedia",
+            "title": "Artificial intelligence",
+            "language": "vi",
+            "items": [
+              {
+                "title": "Trí tuệ nhân tạo",
+                "url": "https://vi.wikipedia.org/wiki/Tr%C3%AD_tu%E1%BB%87_nh%C3%A2n_t%E1%BA%A1o",
+                "source": "vi.wikipedia.org",
+                "summary": "Trí tuệ nhân tạo là khả năng của các hệ thống máy tính thực hiện các nhiệm vụ liên quan đến trí thông minh của con người, như học tập, suy luận, giải quyết vấn đề, nhận thức và đưa ra quyết định. Đây là một lĩnh vực nghiên cứu thuộc khoa học máy tính tập trung phát triển và nghiên cứu các phương pháp và phần mềm giúp máy móc có thể nhận thức môi trường xung quanh, cũng như sử dụng học tập và trí tuệ để thực hiện hành động nhằm tối đa hóa khả năng đạt được các mục tiêu đã định.",
+                "description": "lĩnh vực khoa học máy tính chuyên phát triển và nghiên cứu về trí tuệ máy móc"
+              }
+            ]
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T11:04:13"
+    }
+  ]
+}

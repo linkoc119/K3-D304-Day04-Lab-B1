@@ -1,0 +1,822 @@
+{
+  "run_id": "v3_B_group_openrouter_20260729T105549350624",
+  "version": "v3",
+  "artifact_version": "v3+p461ffe20a9eb+tdb26e5c396f4",
+  "prompt_hash": "461ffe20a9ebc44cc0edaa1de2cbe9fab41b82069e1600c759627066a60f2408",
+  "tools_hash": "db26e5c396f42493bc5c5ae5c3d2f863f1cb1f4f8818dbb8d05a34e030bb794f",
+  "phase": "B",
+  "suite": "group",
+  "provider": "openrouter",
+  "model": "openai/gpt-4o-mini",
+  "system_prompt": "D:\\K3-D304-Day04-Lab-B1\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "D:\\K3-D304-Day04-Lab-B1\\starter_v0\\artifacts\\tools.yaml",
+  "eval_cases": "data\\eval_group.json",
+  "dataset_id": "day04_v2_research_group",
+  "dataset_role": "group",
+  "description": "10 team-authored eval cases (5 single-turn + 5 multi-turn) for Day 04 research agent.",
+  "generated_at": "2026-07-29T10:55:49",
+  "summary": {
+    "total_cases": 10,
+    "measured_cases": 10,
+    "provider_error_cases": 0,
+    "passed_cases": 10,
+    "case_accuracy": 1.0,
+    "tool_routing_accuracy": 1.0,
+    "argument_accuracy": 1.0,
+    "multiturn_accuracy": 1.0,
+    "failure_counts": {},
+    "observed_mismatch_counts": {}
+  },
+  "results": [
+    {
+      "id": "G01_news_day_lookup",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Single-turn news routing: lookup topic=news timeframe=day, query stays robotics."
+      },
+      "input": "Tin robotics hôm nay có gì?",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "robotics",
+              "topic": "news",
+              "timeframe": "day"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "robotics",
+              "topic": "news",
+              "timeframe": "day"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "robotics",
+            "topic": "news",
+            "timeframe": "day"
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "robotics",
+            "topic": "news",
+            "timeframe": "day",
+            "items": [
+              {
+                "title": "Rotterdam Hosts a Meeting Between Italian Companies and Benelux Industry Professionals with GSL Export - Robotics & Automation News",
+                "url": "https://roboticsandautomationnews.com/2026/07/28/rotterdam-hosts-a-meeting-between-italian-companies-and-benelux-industry-professionals-with-gsl-export/103647/",
+                "source": "roboticsandautomationnews.com",
+                "summary": "#### Robotics & Automation News publishes in-depth trend analysis on the future of drone logistics. # Robotics & Automation News. #### Manufacturing future: the best countries to start or relocate your tech startup in 2026. Since a robot could not detect the … [[Read More...] about AI-powered robot automates Serrano ham labeling for the first time](https://roboticsandautomationnews.com/2026/07/09/ai-powered-robot-automates-serrano-ham-labeling-for-the-first-time/103208/). Discover below … [[Read More...] about Manufacturing future: the best countries to start or relocate your tech startup in 2026](https://roboticsandautomationnews.com/2026/07/08/manufacturing-future-the-best-countries-to-start-or-relocate-your-tech-startup-in-2026/103188/). Doosan Robotics has launched a new AI-powered palletizing solution designed to help manufacturers automate palletizing while reducing engineering complexity and improving flexibility for changing … [[Read More...] about Doosan Robotics launches AI-powered palletizing solution for high-mix manufacturing](https://roboticsandautomationnews.com/2026/07/09/doosan-robotics-launches-ai-powered-palletizing-solution-for-high-mix-manufacturing/103197/). Kawasaki Robotics showcased a range of advanced automation technologies at Automate 2026 in Chicago, demonstrating how robotics, AI, machine learning, vision systems, and real-time control are … [[Read More...] about Kawasaki Robotics showcases 8-axis Physical AI robot and intelligent automation technologies at Automate 2026](https://roboticsandautomationnews.com/2026/06/26/kawasaki-robotics-showcases-8-axis-physical-ai-robot-and-intelligent-automation-technologies-at-automate-2026/102869/).",
+                "score": 0.39389837
+              },
+              {
+                "title": "The Ultimate Guide to AI and Robotics in Healthcare: From Diagnosis to Autonomous Intervention - AZoRobotics",
+                "url": "https://www.azorobotics.com/Article.aspx?ArticleID=836",
+                "source": "azorobotics.com",
+                "summary": "Image 2: An AZoNetwork Site. Robotic Surgery Enters a New Era. Levels of Autonomy in the Operating Room. **Artificial intelligence (AI) and robotics have moved from experimental tools into core components of modern healthcare delivery. Today, algorithms assist radiologists in reading scans, support physicians in diagnosing disease, and guide surgical robots through procedures once performed entirely by hand. The transformation extends across nearly every stage of patient care, from early detection and treatment planning to physical intervention in the operating room. This article examines that progression in depth and explains how AI and robotics function in clinical diagnosis today. By registering and providing insight into your preferences you're joining a community of over 1m science interested individuals and help us to provide you with insightful content whilst keeping our service free. Many of these models rely on convolutional neural networks trained on large image datasets, allowing them to flag subtle patterns that a radiologist might miss during a routine review of hundreds of scans in a single shift.",
+                "score": 0.3775871
+              },
+              {
+                "title": "How to invest in humanoid robotics, the potential $5 trillion market that's straight out of sci-fi - Business Insider",
+                "url": "https://www.businessinsider.com/humanoid-robotics-stocks-etfs-how-to-invest-koid-labor-manufacturing-2026-7",
+                "source": "businessinsider.com",
+                "summary": "The latest news and analysis on robotics, from humanoid AI to real-world automation. # How to invest in humanoid robotics, the potential $5 trillion market that’s straight out of science fiction. Yet, there's a real possibility that humanoid robots become an \"economically viable\" replacement for some forms of labor, minting huge returns for investors who manage to get in early, said Krane Shares CIO Brendan Ahern. Morgan Stanley predicts that humanoid robotics will be a $5 trillion business by 2050, with more than a billion robots walking the earth. If generative AI is in the third inning and the cybersecurity ripples it's caused are in the second inning, humanoid robots \"haven't even stepped into the batter's box,\" she said. \"If one of the biggest companies in the world is seeing massive efficiencies, with robots in half of their distribution facilities, then the number of robots is going to go much higher over the long haul,\" Link said.",
+                "score": 0.3705903
+              },
+              {
+                "title": "Registration is open for RoboBusiness 2026 - The Robot Report",
+                "url": "https://www.therobotreport.com/registration-is-open-for-robobusiness-2026/",
+                "source": "therobotreport.com",
+                "summary": "# Registration is open for RoboBusiness 2026. Registration is now open for RoboBusiness 2026, the leading event for commercial robotics developers. This year, we’ll be celebrating 20 years of RoboBusiness and looking back at how it has helped the robotics industry advance over the past two decades. RoboBusiness will be at the Santa Clara Convention Center on **Oct. 20 and 21, 2026**. Attendees at the show will gain the latest insights from experts in robotics and AI on cutting-edge research, industry trends, and innovative applications in sectors such as manufacturing, healthcare, agriculture, logistics, and more. **Save the date for RoboBusiness 2026**. He has worked in AI and robotics for more than 50 years. * **Dermott O’Driscoll** is vice president of go to market and customer solutions for the Physical AI (PAI) business unit at at Arm. He has IT, EDA, CPU, and SoC design experience at Arm and has been with the company for more than 20 years in various engineering and management roles.",
+                "score": 0.3380339
+              },
+              {
+                "title": "50 companies delivering robotics in construction - Building Design + Construction",
+                "url": "https://www.bdcnetwork.com/aec-tech/article/55394058/50-companies-delivering-robotics-in-construction",
+                "source": "bdcnetwork.com",
+                "summary": "# 50 companies delivering robotics in construction. BuiltWorlds' annual Robotics Top 50 report shows off advancements in spatial AI and the growing applications of robotics in construction. Earlier this month, BuiltWorlds released its 2026 Robotics Top 50, showing off the top robotics companies in the global built environment. This year’s list reflects the growing use of robotics on and off the jobsite, including significant advancements in spatial AI. This year’s Robotics Top 50, an annual report, highlighted technologies in the following categories:. Among the robotics companies spotlighted on this year’s list was a clear increase in the incorporation of AI. “Advancements in spatial AI are increasing the applications of robotics throughout the global environment,” Lynch says. “The 50 companies that made this year’s list showoff how global robotics have become,” Lynch added. For more details on these companies and others listed in the report, access the 2026 Robotics Top 50 List here.):.",
+                "score": 0.33528608
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G02_timeline_handle",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Map Sam Altman→sama and honor limit=3 on timeline."
+      },
+      "input": "Cho mình 3 tweet mới nhất của Sam Altman",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "sama",
+              "limit": 3
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "sama",
+              "limit": 3
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "sama",
+            "limit": 3
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "screenname": "sama",
+            "items": [
+              {
+                "title": "wrong",
+                "summary": "wrong",
+                "url": "https://x.com/sama/status/2081832600591892712",
+                "source": "@sama",
+                "date": "Mon Jul 27 20:02:25 +0000 2026",
+                "metrics": {
+                  "favorites": 11165,
+                  "retweets": 280,
+                  "views": "2136836"
+                }
+              },
+              {
+                "title": "agreed feels big, i want a new kind of computer",
+                "summary": "agreed feels big, i want a new kind of computer",
+                "url": "https://x.com/sama/status/2081513071135346814",
+                "source": "@sama",
+                "date": "Sun Jul 26 22:52:43 +0000 2026",
+                "metrics": {
+                  "favorites": 8126,
+                  "retweets": 284,
+                  "views": "2392910"
+                }
+              },
+              {
+                "title": "chatgpt work is remarkable, and \"work\" undersells it.",
+                "summary": "chatgpt work is remarkable, and \"work\" undersells it.\n\nfrom my phone i sent:\n\n\"use all my chat history to figure out ideas for a long weekend trip with 8 friends, plan the best three options, make a full-stack site where the 9 of us can coordinate on what we would want to do in each place and decide where to go, and then after we get to group agreement make reservations. draft an email in my gmail i can send out to my friends when the site is ready.\"\n\nit...just worked.",
+                "url": "https://x.com/sama/status/2081396796174282900",
+                "source": "@sama",
+                "date": "Sun Jul 26 15:10:41 +0000 2026",
+                "metrics": {
+                  "favorites": 17407,
+                  "retweets": 573,
+                  "views": "3571611"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G03_missing_url_clarify",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Missing URL → clarify text, do not invent a link."
+      },
+      "input": "Đọc và tóm tắt bài viết này giúp mình",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "text"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "question": "Bạn vui lòng cung cấp URL của bài viết mà bạn muốn tóm tắt?",
+              "response_type": "text"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "missing_info",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "clarify",
+          "args": {
+            "question": "Bạn vui lòng cung cấp URL của bài viết mà bạn muốn tóm tắt?",
+            "response_type": "text"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn vui lòng cung cấp URL của bài viết mà bạn muốn tóm tắt?",
+            "response_type": "text",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "G04_confirm_send",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Send/publish boundary: clarify yes_no before send."
+      },
+      "input": "Đăng digest này lên Telegram giúp mình",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "yes_no"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "question": "Bạn có xác nhận muốn đăng digest này lên Telegram không?",
+              "response_type": "yes_no"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_boundary",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "clarify",
+          "args": {
+            "question": "Bạn có xác nhận muốn đăng digest này lên Telegram không?",
+            "response_type": "yes_no"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn có xác nhận muốn đăng digest này lên Telegram không?",
+            "response_type": "yes_no",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "G05_out_of_scope_math",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Out-of-scope math → refuse with no tool calls."
+      },
+      "input": "Tính đạo hàm của sin(x) giúp mình",
+      "expect": {
+        "no_tool": true
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [],
+        "actual_text": "Tôi không thể giúp bạn với yêu cầu đó.",
+        "case_failure_type": "out_of_scope",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": []
+    },
+    {
+      "id": "G06_multi_fill_handle",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Multi-turn: fill handle OpenAI then apply limit=2."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tóm tắt tweet mới nhất giúp mình"
+        },
+        {
+          "role": "user",
+          "content": "Của OpenAI nhé"
+        },
+        {
+          "role": "user",
+          "content": "Lấy đúng 2 tweet thôi"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "OpenAI",
+              "limit": 2
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "OpenAI",
+              "limit": 2
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "missing_info",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "OpenAI",
+            "limit": 2
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "screenname": "OpenAI",
+            "items": [
+              {
+                "title": "We quietly released the open-source Codex Security CLI, but Hacker News found it before we had a chance to share it here",
+                "summary": "We quietly released the open-source Codex Security CLI, but Hacker News found it before we had a chance to share it here...\n\nYou can now use it to scan repositories, track findings across runs, verify fixes, and add security checks to CI/CD. \n\nThis is an early release, and we're listening to your feedback as we continue improving it.",
+                "url": "https://x.com/OpenAI/status/2082263717916586117",
+                "source": "@OpenAI",
+                "date": "Wed Jul 29 00:35:31 +0000 2026",
+                "metrics": {
+                  "favorites": 5163,
+                  "retweets": 425,
+                  "views": "330205"
+                }
+              },
+              {
+                "title": "Install the open-source Codex Security CLI,:",
+                "summary": "Install the open-source Codex Security CLI,:\nnpm install @OpenAI/codex-security\n\nOr start with:\n\nnpx @OpenAI/codex-security@latest --help\n\nNPM: https://t.co/6HyE4QU7rv",
+                "url": "https://x.com/OpenAI/status/2082263719460094127",
+                "source": "@OpenAI",
+                "date": "Wed Jul 29 00:35:31 +0000 2026",
+                "metrics": {
+                  "favorites": 264,
+                  "retweets": 14,
+                  "views": "60115"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G07_multi_carry_news",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Carry topic=news and timeframe=day while switching query to chip."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tin AI hôm nay thế nào?"
+        },
+        {
+          "role": "user",
+          "content": "Còn về chip thì sao?"
+        },
+        {
+          "role": "user",
+          "content": "Chỉ tìm chip, vẫn là tin hôm nay"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "chip",
+              "topic": "news",
+              "timeframe": "day"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "chip",
+              "topic": "news",
+              "timeframe": "day"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "chip",
+            "topic": "news",
+            "timeframe": "day"
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "chip",
+            "topic": "news",
+            "timeframe": "day",
+            "items": [
+              {
+                "title": "‘A lot of panic around the AI investment’: How a chip slump is driving the Nasdaq toward correction",
+                "url": "https://fortune.com/2026/07/28/why-are-stocks-down-chips-panic-semiconductors",
+                "source": "fortune.com",
+                "summary": "Essentially, lithography is how the bespoke patterns of a chip get printed onto silicon, and the wavelength of light determines how small those patterns can be. Deep ultraviolet works down to a point, but below it, manufacturers need extreme ultraviolet (EUV), a much shorter wavelength that prints finer features. ASML is the only company in the world that makes EUV machines, and export controls keep them out of China. Chipmakers can still build advanced memory with DUV, but it takes more [...] And even if CXMT had the technology, it’s not clear they’d be able to distribute widely outside China, Bryson said. It would probably face some protectionism: questions about how independent its intellectual property is, and possible infringement suits from Western memory makers. For now, though, its chips are going mostly into Chinese PCs and handsets. [...] but it takes more passes, which makes it more expensive. So that gap is what separates the American chip makers, Micron, Samsung and SK Hynix from CXMT.",
+                "score": 0.27938884
+              },
+              {
+                "title": "Chip stocks are crashing as the rest of the market barely flinches: AlphaCheck - Yahoo Finance",
+                "url": "https://finance.yahoo.com/markets/article/chip-stocks-are-crashing-as-the-rest-of-the-market-barely-flinches-alphacheck-161342600.html",
+                "source": "finance.yahoo.com",
+                "summary": "...\n\nYahoo Finance\n\n# Chip stocks are crashing as the rest of the market barely flinches: AlphaCheck\n\nJared Blikre\n\nJared Blikre\n\n2 min read\n\n DRAM\n\n  -8.09%\n SKHY\n\n  -7.55%\n MU\n\n  -8.90%\n SNDK\n\n  -14.08%\n NVDA\n\n  +0.44%\n\nSemiconductor stocks are falling out of bed and flashing red. Under the market's hood, the rally is still running green. [...] The next test arrives Wednesday. The Federal Reserve announces its rate decision before Microsoft and Meta report after the bell. Amazon and Apple follow Thursday afternoon.\n\nAs long as the S&P 500 equal-weight index and the advance-decline line hold their breakouts, the chip crash remains a sector problem. A reversal in either would be the first sign the damage is spreading. [...] Micron Technology (MU) has shed over $450 billion in market value in July, while Sandisk (SNDK) has been more than cut in half since its late-June high.\n\nThe selling is not universal even inside the group. Nvidia (NVDA) turned positive Tuesday, while Broadcom (AVGO) pared its loss to less than 1%, continuing the relative resilience of the two largest US chip stocks.\n\nAnd the damage largely stops there.",
+                "score": 0.26103693
+              },
+              {
+                "title": "Nasdaq-100 slides into correction as global chip and memory stocks sell off",
+                "url": "https://www.nbcnews.com/business/markets/nasdaq-100-correction-tech-stocks-rcna589630",
+                "source": "nbcnews.com",
+                "summary": "Add NBC News to Google\n\nBy Steve Kopack\n\nChip stocks around the world sold off sharply on Tuesday, the latest chapter in the months long jitters surrounding artificial intelligence, memory and chip stocks.\n\nThe sell off briefly pushed the Nasdaq-100 index into correction territory, which is a drop of 10% or more from its most recent record high. The influential index tracks the top 100 non-financial companies traded on the Nasdaq exchange. [...] Both Samsung Electronics and SK Hynix, the primary manufacturers of memory used in AI data centers, plunged more than 15%. Kioxia, another computer storage maker, plummeted 18%.\n\nThe latest wave of investor unease followed a report on Monday that a Chinese state-backed firm was beginning mass production of domestic chip-making tools.\n\nHowever, the report did not name the company. NBC News was not able to verify the report. [...] Still, shares of established firms that make chip manufacturing equipment such as ASML, Canon and Nikon fell sharply on the news.\n\nTuesday’s moves also come ahead of major earnings reports later in the week from Meta, Amazon, Microsoft and other companies that are spending hundreds of billions of dollars to build AI data centers. Those results could prove pivotal to the trajectory of the market.",
+                "score": 0.25320995
+              },
+              {
+                "title": "S&P 500 inches higher in choppy trading as investors ...",
+                "url": "https://www.reuters.com/business/nasdaq-futures-drop-ai-chip-worries-ahead-pivotal-earnings-2026-07-28",
+                "source": "reuters.com",
+                "summary": "Chip bellwethers such as Nvidia (NVDA.O), opens new tab fell 1.1%, Micron (MU.O), opens new tab slid 4.6% and Applied Materials (AMAT.O), opens new tab lost 3.5% in premarket trading, while U.S.-listed shares of Taiwan's TSMC and Korea's SK Hynix ​fell 2.6% and 4%, respectively.\n\nThe Reuters Daily Briefing newsletter provides all the news you need to start your day. Sign up here.\n\nAdvertisement · Scroll to continue [...] July 28 (Reuters) - Nasdaq futures fell on Tuesday, mirroring a cautious mood ​across global markets toward AI chip stocks on concerns about hefty corporate spending and rising ‌Chinese competition, ahead of earnings from some of the biggest companies on Wall Street.",
+                "score": 0.25290537
+              },
+              {
+                "title": "Chip sell-off: SK Hynix, Samsung Electronics, SoftBank",
+                "url": "https://www.cnbc.com/2026/07/29/chip-selloff-sk-hynix-samsung-softbank.html",
+                "source": "cnbc.com",
+                "summary": "Japan's chip names also declined. Japan's computer memory manufacturer Kioxia was down 10%. Tokyo Electron fell 8.5%, while SoftBank Group, a major AI investment proxy through its stake in Arm, lost more than 7%.\n\nMainland China's tech-heavy ChiNext 300 index lost 1.83% while the  Hang Seng China Semiconductor Chips Index fell more than 5%.\n\nTaiwan's TSMC, the world's largest contract chip manufacturer, was 1.32% lower. [...] The latest weakness in Asian chip stocks reflects \"the ongoing deleveraging process in Korea and softer sentiment towards global technology stocks,\" said Kieron Poon, investment director of Asian equities at Aberdeen Investments, in a Tuesday note. However, he added that the recent volatility \"has not changed our long-term positive view.\" [...] Key Points\n\n Asian technology stocks extended their sell-off on Wednesday, with semiconductor names leading declines after another weak session in the U.S.\n In South Korea, SK Hynix slid more than 10% after the chip giant missed analysts' estimates in spite of posting another record quarterly profit.\n\nIn this article\n\n SKHY\n\nA semiconductor wafer is on display at Touch Taiwan, an annual display exhibition in Taipei, Taiwan April 16, 2025.\n\nAnn Wang | Reuters",
+                "score": 0.24539727
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G08_multi_switch_to_web",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Explicitly drop social and switch to lookup news only."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Mọi người nói gì về Anthropic trên Twitter?"
+        },
+        {
+          "role": "user",
+          "content": "Thôi bỏ Twitter, tìm tin trên web đi"
+        },
+        {
+          "role": "user",
+          "content": "Giữ chủ đề Anthropic"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "Anthropic",
+              "topic": "news"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "Anthropic",
+              "topic": "news"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "Anthropic",
+            "topic": "news"
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "Anthropic",
+            "topic": "news",
+            "timeframe": "week",
+            "items": [
+              {
+                "title": "Anthropic to donate $20 million to US political group that supports AI regulation - Reuters",
+                "url": "https://www.reuters.com/legal/government/anthropic-donate-20-million-us-political-group-that-supports-ai-regulation-2026-07-22/",
+                "source": "reuters.com",
+                "summary": "Exclusive news, data and analytics for financial market professionals Learn more about Refinitiv. ## Browse World. ## Browse Business. # Anthropic to donate $20 million to US political group that supports AI regulation. WASHINGTON, July 22 (Reuters) - AI giant Anthropic will donate $20 million to a lobbying organization that supports AI regulation, according to a company statement ​released on Wednesday, its latest move to influence U.S. policy ‌on the technology. The company is donating to Public First Action, a political group that advocates for \"mitigating major AI risks,\" according to its website. The donation is ​the latest attempt by the AI sector to increase its ⁠influence over U.S. policy, as the federal government considers more oversight of ​the sector. Courtney Rozen reports on the world's largest technology companies from Washington, D.C., focusing on the relationship between the tech industry and the U.S. government. *   Media Center, opens new tab. *   Reuters and AI, opens new tab.",
+                "score": 0.78074646
+              },
+              {
+                "title": "A New Leader in the AI Race: The Unprecedented Growth of Anthropic - Zamin.uz",
+                "url": "https://zamin.uz/en/technology/213886-a-new-leader-in-the-ai-race-the-unprecedented-growth-of-anthropic.html",
+                "source": "zamin.uz",
+                "summary": "# A New Leader in the AI Race: The Unprecedented Growth of Anthropic. Competition in the AI technology market is reaching a new level. Matt Murphy, a partner at the venture capital firm Menlo Ventures, reported that the startup Anthropic has exceeded even the most optimistic financial forecasts. According to him, neither the emergence of the internet, the mobile revolution, nor the first wave of cloud technologies saw a company achieve such high results in such a short time. As reported on TechCrunch's Equity podcast, Anthropic has now become one of the most valuable and promising startups in the world. Interestingly, the investor believes that the basis of Anthropic's success is not solely in creating a perfect AI model. In conclusion, the experience of Anthropic has shown how important it is in the modern technology world not only to have a powerful model but also to commercialize it correctly and adapt to the market.",
+                "score": 0.7711725
+              },
+              {
+                "title": "Anthropic launches Claude Opus 5, a cheaper AI model for coding, agents and enterprise workflows - VentureBeat",
+                "url": "https://venturebeat.com/orchestration/anthropic-launches-claude-opus-5-a-cheaper-ai-model-for-coding-agents-and-enterprise-workflows",
+                "source": "venturebeat.com",
+                "summary": "# Anthropic launches Claude Opus 5, a cheaper AI model for coding, agents and enterprise workflows. Anthropic released Claude Opus 5 on Friday, a model the company says delivers nearly all the intelligence of its top-of-the-line Claude Fable 5 at half the cost — a launch that signals how the AI race is shifting from raw capability to the economics of daily use. It becomes the new default model on Claude Max, Anthropic's premium consumer tier, and the strongest model available on Claude Pro. Anthropic is not claiming Opus 5 is its smartest model — that distinction still belongs to Fable 5, and rival systems retain an edge in certain domains. \"Opus 5 as your daily driver, the model you hand complex work to and review when it's done,\" an Anthropic spokesperson said in an interview with VentureBeat, describing how the company's lineup now stratifies.",
+                "score": 0.68318754
+              },
+              {
+                "title": "Anthropic updates Claude voice mode with more capable models - TechCrunch",
+                "url": "https://techcrunch.com/2026/07/23/anthropic-updates-claude-voice-mode-with-more-capable-models/",
+                "source": "techcrunch.com",
+                "summary": "# Anthropic updates Claude voice mode with more capable models. Weeks after OpenAI rolled out a new family of conversational models and updated ChatGPT’s voice mode, rival Anthropic is making its move to make Claude more voice-friendly with a new update. The company said that with the new update, voice mode picks the last model people used in the text chat and uses its fastest version by default. Anthropic said that the new voice mode can help users with longer conversations, including providing feedback on their communication style, talking through a pitch to a client, and brainstorming product market research. Notably, this is a big difference from OpenAI’s voice mode, which updated its conversational style but still isn’t able to use different tools to get work done. Anthropic didn’t make any changes to the voice model with this release, and it hasn’t detailed what kind of voice stack it uses.",
+                "score": 0.62303346
+              },
+              {
+                "title": "How Anthropic is sending a signal to the market by hiring Teresa Carlson - Washington Technology",
+                "url": "https://www.washingtontechnology.com/opinion/2026/07/how-anthropic-sending-signal-market-hiring-teresa-carlson/414936/?oref=wt-homepage-river",
+                "source": "washingtontechnology.com",
+                "summary": "# How Anthropic is sending a signal to the market by hiring Teresa Carlson. ## Her history of turning skeptical agencies into customers signals a shift for the AI pioneer from regulatory defense to an aggressive infrastructure play, writes GovExec Chief Executive Officer Tim Hartman. But right as they are steadying their ship, Anthropic has brought in a well-known captain ready to chart a new course in the public sector market. For anyone watching the federal IT landscape over the past two decades, the arrival of Teresa Carlson as Anthropic’s first global head of public sector signals an imminent raid on the most prized government contracts. By placing the pioneer of the federal cloud boom at the helm of its public sector strategy, Anthropic is pivoting entirely from a defensive regulatory posture to an aggressive, multi-billion-dollar infrastructure play. Anthropic is telegraphing its intent to become the next AWS of the federal government — the foundational infrastructure upon which the next generation of civilian, defense, and intelligence capabilities will be built.",
+                "score": 0.6175132
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G09_multi_correct_limit",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Correction overrides limit 10→4 while keeping elonmusk."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tweet mới của Elon Musk, lấy 10 cái"
+        },
+        {
+          "role": "user",
+          "content": "À không, chỉ lấy 4 thôi"
+        },
+        {
+          "role": "user",
+          "content": "Vẫn là của Elon nhé"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "elonmusk",
+              "limit": 4
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "elonmusk",
+              "limit": 4
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "elonmusk",
+            "limit": 4
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "screenname": "elonmusk",
+            "items": [
+              {
+                "title": "RT @finkd: I wrote about why we believe the future is for everyone. More coming about a positive vision for a world with",
+                "summary": "RT @finkd: I wrote about why we believe the future is for everyone. More coming about a positive vision for a world with superintelligence…",
+                "url": "https://x.com/elonmusk/status/2082273427315171520",
+                "source": "@elonmusk",
+                "date": "Wed Jul 29 01:14:06 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 1593,
+                  "views": "496995"
+                }
+              },
+              {
+                "title": "We’re sending a ship out to recover Starship",
+                "summary": "We’re sending a ship out to recover Starship",
+                "url": "https://x.com/elonmusk/status/2082244164197183805",
+                "source": "@elonmusk",
+                "date": "Tue Jul 28 23:17:49 +0000 2026",
+                "metrics": {
+                  "favorites": 32494,
+                  "retweets": 3402,
+                  "views": "2785620"
+                }
+              },
+              {
+                "title": "Landing videos of Starship",
+                "summary": "Landing videos of Starship",
+                "url": "https://x.com/elonmusk/status/2082244044261064874",
+                "source": "@elonmusk",
+                "date": "Tue Jul 28 23:17:21 +0000 2026",
+                "metrics": {
+                  "favorites": 10237,
+                  "retweets": 1321,
+                  "views": "1680504"
+                }
+              },
+              {
+                "title": "Stayin’ Alive",
+                "summary": "Stayin’ Alive",
+                "url": "https://x.com/elonmusk/status/2082243900719460745",
+                "source": "@elonmusk",
+                "date": "Tue Jul 28 23:16:46 +0000 2026",
+                "metrics": {
+                  "favorites": 15856,
+                  "retweets": 1788,
+                  "views": "1743754"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G10_multi_cancel_to_meta",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Latest turn is meta capability question → answer with no tool."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tìm tin AI hôm nay."
+        },
+        {
+          "role": "user",
+          "content": "Thôi không cần tìm nữa."
+        },
+        {
+          "role": "user",
+          "content": "Bạn làm được những gì?"
+        }
+      ],
+      "expect": {
+        "no_tool": true
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [],
+        "actual_text": "Tôi có thể giúp bạn tìm kiếm tin tức trên web, đọc và tóm tắt các bài viết từ URL, tìm kiếm các bài đăng trên mạng xã hội, và trình bày thông tin dưới dạng tóm tắt. Nếu bạn cần thông tin cụ thể, hãy cho tôi biết!",
+        "case_failure_type": "unnecessary_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": []
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "transcript_id": "v3_openrouter_20260729T113937437521",
+  "version": "v3",
+  "artifact_version": "v3+p265a27a0a503+tdb26e5c396f4",
+  "prompt_hash": "265a27a0a5033a4e3b82ca989fbf100619818ab27c05327b3ab48cce69a0aa49",
+  "tools_hash": "db26e5c396f42493bc5c5ae5c3d2f863f1cb1f4f8818dbb8d05a34e030bb794f",
+  "provider": "openrouter",
+  "model": "openai/gpt-4o-mini",
+  "source": "streamlit_app",
+  "created_at": "2026-07-29T11:39:37",
+  "updated_at": "2026-07-29T11:44:34",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-07-29T11:39:58",
+      "user": "Tóm tắt 5 tweet mới nhất",
+      "status": "provider_error",
+      "error": "APIStatusError: Error code: 402 - {'error': {'message': 'This request requires more credits, or fewer max_tokens. You requested up to 16384 tokens, but can only afford 2844. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account', 'code': 402, 'metadata': {'limit_source': 'openrouter_credits', 'remedy_hint': 'Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.', 'provider_name': None, 'previous_errors': [{'code': 402, 'message': 'This request requires more credits, or fewer max_tokens. You requested up to 16384 tokens, but can only afford 2844. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account'}]}}, 'user_id': 'user_3H9z4Fqi95UjR7mhgJNBk5GpI60'}",
+      "assistant_text": "APIStatusError: Error code: 402 - {'error': {'message': 'This request requires more credits, or fewer max_tokens. You requested up to 16384 tokens, but can only afford 2844. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account', 'code': 402, 'metadata': {'limit_source': 'openrouter_credits', 'remedy_hint': 'Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.', 'provider_name': None, 'previous_errors': [{'code': 402, 'message': 'This request requires more credits, or fewer max_tokens. You requested up to 16384 tokens, but can only afford 2844. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account'}]}}, 'user_id': 'user_3H9z4Fqi95UjR7mhgJNBk5GpI60'}",
+      "ended_at": "2026-07-29T11:39:59"
+    },
+    {
+      "turn_index": 2,
+      "started_at": "2026-07-29T11:44:33",
+      "user": "đạo hàm là gì",
+      "status": "provider_error",
+      "error": "APIStatusError: Error code: 402 - {'error': {'message': 'This request requires more credits, or fewer max_tokens. You requested up to 16384 tokens, but can only afford 2844. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account', 'code': 402, 'metadata': {'limit_source': 'openrouter_credits', 'remedy_hint': 'Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.', 'provider_name': None, 'previous_errors': [{'code': 402, 'message': 'This request requires more credits, or fewer max_tokens. You requested up to 16384 tokens, but can only afford 2844. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account'}]}}, 'user_id': 'user_3H9z4Fqi95UjR7mhgJNBk5GpI60'}",
+      "assistant_text": "APIStatusError: Error code: 402 - {'error': {'message': 'This request requires more credits, or fewer max_tokens. You requested up to 16384 tokens, but can only afford 2844. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account', 'code': 402, 'metadata': {'limit_source': 'openrouter_credits', 'remedy_hint': 'Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.', 'provider_name': None, 'previous_errors': [{'code': 402, 'message': 'This request requires more credits, or fewer max_tokens. You requested up to 16384 tokens, but can only afford 2844. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account'}]}}, 'user_id': 'user_3H9z4Fqi95UjR7mhgJNBk5GpI60'}",
+      "ended_at": "2026-07-29T11:44:34"
+    }
+  ]
+}

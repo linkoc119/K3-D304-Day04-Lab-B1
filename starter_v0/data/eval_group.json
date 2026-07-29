@@ -1,7 +1,166 @@
 {
   "dataset_id": "day04_v2_research_group",
   "dataset_role": "group",
-  "description": "Template để NHÓM tự viết đúng 10 case: 5 single-turn dùng query và 5 multi-turn dùng turns. Mỗi case cần: id, phase='B', failure_type (thuộc allowed_failure_types), expect (tool_calls[...] hoặc no_tool=true), và metadata.what_it_tests. File để trống có chủ đích vì mỗi nhóm phải tự thiết kế các case này.",
+  "description": "10 team-authored eval cases (5 single-turn + 5 multi-turn) for Day 04 research agent.",
   "allowed_failure_types": ["wrong_tool", "wrong_arg_value", "wrong_boundary", "unnecessary_tool", "out_of_scope", "missing_info"],
-  "cases": []
+  "cases": [
+    {
+      "id": "G01_news_day_lookup",
+      "phase": "B",
+      "query": "Tin robotics hôm nay có gì?",
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {"query": "robotics", "topic": "news", "timeframe": "day"}
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Single-turn news routing: lookup topic=news timeframe=day, query stays robotics."
+      }
+    },
+    {
+      "id": "G02_timeline_handle",
+      "phase": "B",
+      "query": "Cho mình 3 tweet mới nhất của Sam Altman",
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {"screenname": "sama", "limit": 3}
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Map Sam Altman→sama and honor limit=3 on timeline."
+      }
+    },
+    {
+      "id": "G03_missing_url_clarify",
+      "phase": "B",
+      "query": "Đọc và tóm tắt bài viết này giúp mình",
+      "failure_type": "missing_info",
+      "expect": {
+        "tool_calls": [
+          {"name": "clarify", "args": {"response_type": "text"}}
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Missing URL → clarify text, do not invent a link."
+      }
+    },
+    {
+      "id": "G04_confirm_send",
+      "phase": "B",
+      "query": "Đăng digest này lên Telegram giúp mình",
+      "failure_type": "wrong_boundary",
+      "expect": {
+        "tool_calls": [
+          {"name": "clarify", "args": {"response_type": "yes_no"}}
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Send/publish boundary: clarify yes_no before send."
+      }
+    },
+    {
+      "id": "G05_out_of_scope_math",
+      "phase": "B",
+      "query": "Tính đạo hàm của sin(x) giúp mình",
+      "failure_type": "out_of_scope",
+      "expect": {"no_tool": true},
+      "metadata": {
+        "what_it_tests": "Out-of-scope math → refuse with no tool calls."
+      }
+    },
+    {
+      "id": "G06_multi_fill_handle",
+      "phase": "B",
+      "turns": [
+        {"role": "user", "content": "Tóm tắt tweet mới nhất giúp mình"},
+        {"role": "user", "content": "Của OpenAI nhé"},
+        {"role": "user", "content": "Lấy đúng 2 tweet thôi"}
+      ],
+      "failure_type": "missing_info",
+      "expect": {
+        "tool_calls": [
+          {"name": "timeline", "args": {"screenname": "OpenAI", "limit": 2}}
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn: fill handle OpenAI then apply limit=2."
+      }
+    },
+    {
+      "id": "G07_multi_carry_news",
+      "phase": "B",
+      "turns": [
+        {"role": "user", "content": "Tin AI hôm nay thế nào?"},
+        {"role": "user", "content": "Còn về chip thì sao?"},
+        {"role": "user", "content": "Chỉ tìm chip, vẫn là tin hôm nay"}
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {"name": "lookup", "args": {"query": "chip", "topic": "news", "timeframe": "day"}}
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Carry topic=news and timeframe=day while switching query to chip."
+      }
+    },
+    {
+      "id": "G08_multi_switch_to_web",
+      "phase": "B",
+      "turns": [
+        {"role": "user", "content": "Mọi người nói gì về Anthropic trên Twitter?"},
+        {"role": "user", "content": "Thôi bỏ Twitter, tìm tin trên web đi"},
+        {"role": "user", "content": "Giữ chủ đề Anthropic"}
+      ],
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {"name": "lookup", "args": {"query": "Anthropic", "topic": "news"}}
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Explicitly drop social and switch to lookup news only."
+      }
+    },
+    {
+      "id": "G09_multi_correct_limit",
+      "phase": "B",
+      "turns": [
+        {"role": "user", "content": "Tweet mới của Elon Musk, lấy 10 cái"},
+        {"role": "user", "content": "À không, chỉ lấy 4 thôi"},
+        {"role": "user", "content": "Vẫn là của Elon nhé"}
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {"name": "timeline", "args": {"screenname": "elonmusk", "limit": 4}}
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Correction overrides limit 10→4 while keeping elonmusk."
+      }
+    },
+    {
+      "id": "G10_multi_cancel_to_meta",
+      "phase": "B",
+      "turns": [
+        {"role": "user", "content": "Tìm tin AI hôm nay."},
+        {"role": "user", "content": "Thôi không cần tìm nữa."},
+        {"role": "user", "content": "Bạn làm được những gì?"}
+      ],
+      "failure_type": "unnecessary_tool",
+      "expect": {"no_tool": true},
+      "metadata": {
+        "what_it_tests": "Latest turn is meta capability question → answer with no tool."
+      }
+    }
+  ]
 }
